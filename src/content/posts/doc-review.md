@@ -2,7 +2,7 @@
 title: "Working through designs and documentation is part of developing software with agents."
 description: "Working through designs and documentation is part of developing software with agents."
 pubDatetime: 2026-09-30T19:26:08.884Z
-tags: []
+tags: [ai-assisted-development, developer-tools]
 sourceUrl: https://www.linkedin.com/posts/erdem-tuna_working-through-designs-and-documentation-activity-7511144373204647936-M_LZ
 sourceLabel: LinkedIn
 ogImage: ./_images/doc-review/attachment.jpg

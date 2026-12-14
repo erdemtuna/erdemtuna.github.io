@@ -3,7 +3,7 @@ title: "The gap between shipping code and understanding it"
 description: "When a developer relies on an agent for most of the investigation and implementation, the agent explores the repository, changes the code, runs the tests, and explains what it did."
 pubDatetime: 2026-09-18T19:31:50.000+00:00
 modDatetime: 2026-09-18T19:32:21.000+00:00
-tags: []
+tags: [ai-assisted-development]
 sourceUrl: https://www.linkedin.com/pulse/gap-between-shipping-code-understanding-erdem-tuna-yvole
 sourceLabel: LinkedIn
 ogImage: ./_images/the-gap-between-shipping-code-and-understanding-it/cover.png

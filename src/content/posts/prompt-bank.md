@@ -2,7 +2,7 @@
 title: "I had been keeping my most used prompts in local files and a notebook."
 description: "I had been keeping my most used prompts in local files and a notebook."
 pubDatetime: 2026-08-06T13:39:20.501Z
-tags: []
+tags: [ai-assisted-development, developer-tools]
 sourceUrl: https://www.linkedin.com/posts/erdem-tuna_i-had-been-keeping-my-most-used-prompts-in-activity-7491125764042502145-lgbD
 sourceLabel: LinkedIn
 ogImage: ./_images/prompt-bank/attachment.jpg

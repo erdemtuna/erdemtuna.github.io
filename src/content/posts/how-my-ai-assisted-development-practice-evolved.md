@@ -3,7 +3,7 @@ title: "How My AI-Assisted Development Practice Evolved"
 description: "I recently jotted down a short history of how I have been developing software with AI."
 pubDatetime: 2026-09-04T16:30:25.000+00:00
 modDatetime: 2026-09-06T14:47:16.000+00:00
-tags: []
+tags: [ai-assisted-development, github-copilot]
 sourceUrl: https://www.linkedin.com/pulse/how-my-ai-assisted-development-practice-evolved-erdem-tuna-6xyde
 sourceLabel: LinkedIn
 ogImage: ./_images/how-my-ai-assisted-development-practice-evolved/cover.png

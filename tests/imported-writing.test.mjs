@@ -115,7 +115,6 @@ test("five imports retain original bodies and dates except resolved project URLs
     assert.ok(frontmatter.includes(`pubDatetime: ${published}\n`));
     if (modified) assert.ok(frontmatter.includes(`modDatetime: ${modified}\n`));
     else assert.ok(!frontmatter.includes("modDatetime:"));
-    assert.ok(frontmatter.includes("tags: []\n"));
     assert.ok(frontmatter.includes("sourceUrl: https://www.linkedin.com/"));
     assert.ok(frontmatter.includes("sourceLabel: LinkedIn\n"));
     assert.ok(!frontmatter.includes("canonicalURL:"));

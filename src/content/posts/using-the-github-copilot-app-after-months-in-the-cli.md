@@ -3,7 +3,7 @@ title: "Using the GitHub Copilot App After Months in the CLI"
 description: "After several months of using Copilot CLI, I started using the GitHub Copilot app."
 pubDatetime: 2026-09-14T17:47:12.000+00:00
 modDatetime: 2026-09-14T17:47:39.000+00:00
-tags: []
+tags: [ai-assisted-development, github-copilot]
 sourceUrl: https://www.linkedin.com/pulse/using-github-copilot-app-after-months-cli-erdem-tuna-c52ne
 sourceLabel: LinkedIn
 ogImage: ./_images/using-the-github-copilot-app-after-months-in-the-cli/cover.png
