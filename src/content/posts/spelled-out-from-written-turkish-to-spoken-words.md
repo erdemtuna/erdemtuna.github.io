@@ -47,15 +47,15 @@ The dates are real; the guide code and the ticket prices are not. Every reading 
 | `TBMM` | te be me me | Grand National Assembly of Türkiye |
 | `650 TL'dir` | altı yüz elli Türk lirasıdır | is six hundred fifty Turkish lira |
 
-The same four digits are read in two ways. After *kodu* ("code"), `1923` is an identifier, so it is read one digit at a time. With the ending `'te` ("in"), it is a year. `TBMM` is an initialism that Turkish speakers say letter by letter, using the Turkish names of the letters. `TL` stands for *Türk lirası*, and the ending `'dir` ("is") moves to the spoken word.
+The same four digits are read in two ways. After `kodu` ("code"), `1923` is an identifier, so it is read one digit at a time. With the ending `'te` ("in"), it is a year. `TBMM` is an initialism that Turkish speakers say letter by letter, using the Turkish names of the letters. `TL` stands for `Türk lirası`, and the ending `'dir` ("is") moves to the spoken word.
 
-Two things make Turkish harder than this table suggests. The first is that Turkish puts much of its grammar into word endings, and a number written in digits takes them too. The guide writes `1919'da` and `1920'de`. Both endings mean "in", but each one has to match the year as it is said: *on dokuz* takes *-da*, and *yirmi* takes *-de*. So a normalizer cannot spell out the year and keep the ending as written. It has to fit the ending to the new last word: *bin dokuz yüz on dokuzda*, *bin dokuz yüz yirmide*. Part 3 of this series is about these endings.
+Two things make Turkish harder than this table suggests. The first is that Turkish puts much of its grammar into word endings, and a number written in digits takes them too. The guide writes `1919'da` and `1920'de`. Both endings mean "in", but each one has to match the year as it is said: `on dokuz` takes `-da`, and `yirmi` takes `-de`. So a normalizer cannot spell out the year and keep the ending as written. It has to fit the ending to the new last word: `bin dokuz yüz on dokuzda`, `bin dokuz yüz yirmide`. Part 3 of this series is about these endings.
 
 The second is that some written forms have more than one reading, as `1/4` does in English. The guide gives the date the new alphabet was adopted as `01.11.1928`. A Turkish reader sees 1 November 1928. In the month-first order used in the United States, the same digits are 11 January. `normalizer-tr` does not guess silently here. By default, it leaves the date as written and reports it as ambiguous. Part 2 covers what a caller can do with a span like this: keep it as written, reject the text, or let the library choose a reading and record that it did.
 
 ## How `normalizer-tr` started
 
-My friend Canberk asked me to support the voice of [EMA Lightning](https://github.com/canberk7/ema-lightning), the Turkish TTS model he was building. That request is how `normalizer-tr` started.
+My friend [Canberk Aslan](https://www.linkedin.com/in/canberk-the-programmer/) asked me to support the voice of [EMA Lightning](https://github.com/canberk7/ema-lightning), the Turkish TTS model he was building. That request is how `normalizer-tr` started.
 
 I could have adapted an existing rule set. Instead, I built one around what EMA Lightning needed: a library that runs in the same process as a small offline model, that works the same from Rust, Python and the browser, and that reports what it could not read rather than guessing. Writing it in Rust gave one core for all three. Most of the code was written with AI agents; the architecture, the reading rules and the decisions about what not to guess were mine. I described that way of working in an [earlier post](https://erdemtuna.dev/posts/how-my-ai-assisted-development-practice-evolved/).
 
@@ -67,7 +67,7 @@ EMA Lightning reads letters, not digits. Its text documentation \[8\] describes 
 
 _EMA Lightning's text steps, with one line of the guide passing through `normalizer-tr`._
 
-Without normalization, the digits in `29 Ekim 1923'te` would be dropped at the alphabet step, before the model saw the text. With it, the alphabet step receives *yirmi dokuz Ekim bin dokuz yüz yirmi üçte*, "on 29 October 1923", and only lowercases it.
+Without normalization, the digits in `29 Ekim 1923'te` would be dropped at the alphabet step, before the model saw the text. With it, the alphabet step receives `yirmi dokuz Ekim bin dokuz yüz yirmi üçte` ("on 29 October 1923"), and only lowercases it.
 
 That position sets the requirements for the library. It has to understand the notation rather than pass it along, because no later step will. Normalization itself is deterministic: the same input always produces the same text, without a speech model or a remote service involved. Decimal and money values are handled exactly rather than as floating-point numbers, and every piece of the output carries the byte range of the original text it came from. A later post in this series is about keeping the Rust core and its Python and WebAssembly packages in agreement.
 
