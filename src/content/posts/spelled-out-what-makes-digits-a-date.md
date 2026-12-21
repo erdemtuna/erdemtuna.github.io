@@ -40,21 +40,21 @@ A person reading the guide does not have this problem. They know it is a museum 
 
 For `normalizer-tr`, evidence is anything that says the digits are a date. Most often it is a word in the text. The library keeps a short, closed list of such words, called cues. With one of them next to the guide's date, the date is read under every policy:
 
-| Written | Read as |
-|---|---|
-| `01.11.1928 tarihinde` ("on the date 01.11.1928") | `bir Kasım bin dokuz yüz yirmi sekiz tarihinde` |
-| `01.11.1928 tarihine` ("to the date 01.11.1928") | `bir Kasım bin dokuz yüz yirmi sekiz tarihine` |
+| Written                                                  | Read as                                              |
+| -------------------------------------------------------- | ---------------------------------------------------- |
+| `01.11.1928 tarihinde` ("on the date 01.11.1928")        | `bir Kasım bin dokuz yüz yirmi sekiz tarihinde`      |
+| `01.11.1928 tarihine` ("to the date 01.11.1928")         | `bir Kasım bin dokuz yüz yirmi sekiz tarihine`       |
 | `Kuruluş tarihi 01.11.1928` ("Founding date 01.11.1928") | `Kuruluş tarihi bir Kasım bin dokuz yüz yirmi sekiz` |
-| `Tarih: 01.11.1928` ("Date: 01.11.1928") | `Tarih: bir Kasım bin dokuz yüz yirmi sekiz` |
+| `Tarih: 01.11.1928` ("Date: 01.11.1928")                 | `Tarih: bir Kasım bin dokuz yüz yirmi sekiz`         |
 
 A cue has to be on the list and stand right next to the date, so the library does not accept these lines, even though a person would read each one as a date:
 
-| Written | Why `normalizer-tr` does not accept it |
-|---|---|
-| `Kuruluş tarihi olarak 01.11.1928` ("as the founding date, 01.11.1928") | Another word sits between `tarihi` and the date. |
-| `01.11.1928 tarihli` ("dated 01.11.1928") | `tarihli` is not on its list. |
-| `01.11.1928 günü` ("on the day 01.11.1928") | `günü` is not on its list. |
-| `01.11.1928 Perşembe` ("01.11.1928, Thursday") | A weekday is not on its list, even a correct one. |
+| Written                                                                 | Why `normalizer-tr` does not accept it            |
+| ----------------------------------------------------------------------- | ------------------------------------------------- |
+| `Kuruluş tarihi olarak 01.11.1928` ("as the founding date, 01.11.1928") | Another word sits between `tarihi` and the date.  |
+| `01.11.1928 tarihli` ("dated 01.11.1928")                               | `tarihli` is not on its list.                     |
+| `01.11.1928 günü` ("on the day 01.11.1928")                             | `günü` is not on its list.                        |
+| `01.11.1928 Perşembe` ("01.11.1928, Thursday")                          | A weekday is not on its list, even a correct one. |
 
 These misses are the price of a closed list. Each cue on the list is a reviewed promise: when it stands next to these digits, the digits are a date. A looser rule, such as "any date-like word near a date-like shape", would read all eight lines. It would also read the next line that only looks like a date, and that mistake would not show in the text. It would be a date in the audio that nobody wrote.
 
@@ -119,14 +119,14 @@ The first clip does not only lose the date. The alphabet step drops the digits b
 
 `normalizer-tr` asks for evidence before it reads a date. Other systems do not, and their answers are easy to observe. I ran the guide's last line through two open-source projects. NeMo Text Processing \[3\] is NVIDIA's text normalizer, and I used version 1.2.0 in the deterministic mode it provides for TTS. It has no Turkish grammar, so I used a German translation of the line, since German writes dates in the same dotted day-first form, and an English one. eSpeak NG \[4\] is a long-running open-source speech synthesizer that supports Turkish, so version 1.51 read the original line.
 
-| Written | System | Spoken |
-|---|---|---|
-| `Das neue türkische Alphabet wurde am 01.11.1928 angenommen.` | NeMo, German | `... am erster november neunzehn acht und zwanzig angenommen.` ("... adopted on 1 November 1928") |
-| `The new Turkish alphabet was adopted on 01.11.1928.` | NeMo, English | `... on january eleventh nineteen twenty eight.` |
-| `13/11/1928` | NeMo, English | `the thirteenth of november nineteen twenty eight` |
-| `Version 1.11.1928` | NeMo, German | `Version erster november neunzehn acht und zwanzig` ("Version 1 November 1928") |
-| `Version 1.11.1928` | NeMo, English | `Version january eleventh nineteen twenty eight` |
-| `Yeni Türk alfabesi 01.11.1928'de kabul edildi.` | eSpeak NG, Turkish | `yeni Türk alfabesi sıfır bir nokta on bir nokta bin dokuz yüz yirmi sekiz de kabul edildi` ("the new Turkish alphabet zero one dot eleven dot nineteen twenty-eight de was adopted") |
+| Written                                                       | System             | Spoken                                                                                                                                                                                |
+| ------------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Das neue türkische Alphabet wurde am 01.11.1928 angenommen.` | NeMo, German       | `... am erster november neunzehn acht und zwanzig angenommen.` ("... adopted on 1 November 1928")                                                                                     |
+| `The new Turkish alphabet was adopted on 01.11.1928.`         | NeMo, English      | `... on january eleventh nineteen twenty eight.`                                                                                                                                      |
+| `13/11/1928`                                                  | NeMo, English      | `the thirteenth of november nineteen twenty eight`                                                                                                                                    |
+| `Version 1.11.1928`                                           | NeMo, German       | `Version erster november neunzehn acht und zwanzig` ("Version 1 November 1928")                                                                                                       |
+| `Version 1.11.1928`                                           | NeMo, English      | `Version january eleventh nineteen twenty eight`                                                                                                                                      |
+| `Yeni Türk alfabesi 01.11.1928'de kabul edildi.`              | eSpeak NG, Turkish | `yeni Türk alfabesi sıfır bir nokta on bir nokta bin dokuz yüz yirmi sekiz de kabul edildi` ("the new Turkish alphabet zero one dot eleven dot nineteen twenty-eight de was adopted") |
 
 _eSpeak NG prints phonemes; the last row is their Turkish spelling._
 
@@ -148,13 +148,13 @@ Fallback was not the first policy meant to give the voice words in every case. [
 
 The fallback policy that shipped took a different route. As the fallback documentation \[10\] notes, it incorporates parts of Canberk's contribution. The difference is in what decides the reading. In Forced, the reading depends on which kind of thing the span is guessed to be first, so the same span could change its reading if the order of guesses changed. In fallback, the written form decides. Fallback prefers a clear format when the source has one, reads the source as written when it does not, and never repairs what it reads. The dates in this post show each step:
 
-| Written | Fallback reads | Recorded as |
-|---|---|---|
-| `13.11.1928'de` | `on üç Kasım bin dokuz yüz yirmi sekizde` | preferred date |
-| `32.11.1928` | `otuz iki Kasım bin dokuz yüz yirmi sekiz` | surface date, invalid form |
-| `01.13.1928'de` | `sıfır bir nokta on üç nokta bin dokuz yüz yirmi sekiz kesme de` | literal, invalid form |
-| `01.11.28'de` | `sıfır bir nokta on bir nokta yirmi sekiz kesme de` | literal, invalid form |
-| `11/01/1928` | `on bir eğik çizgi sıfır bir eğik çizgi bin dokuz yüz yirmi sekiz` | literal |
+| Written         | Fallback reads                                                     | Recorded as                |
+| --------------- | ------------------------------------------------------------------ | -------------------------- |
+| `13.11.1928'de` | `on üç Kasım bin dokuz yüz yirmi sekizde`                          | preferred date             |
+| `32.11.1928`    | `otuz iki Kasım bin dokuz yüz yirmi sekiz`                         | surface date, invalid form |
+| `01.13.1928'de` | `sıfır bir nokta on üç nokta bin dokuz yüz yirmi sekiz kesme de`   | literal, invalid form      |
+| `01.11.28'de`   | `sıfır bir nokta on bir nokta yirmi sekiz kesme de`                | literal, invalid form      |
+| `11/01/1928`    | `on bir eğik çizgi sıfır bir eğik çizgi bin dokuz yüz yirmi sekiz` | literal                    |
 
 `32.11.1928` has no 32nd day. Fallback reads exactly what is written, `otuz iki Kasım bin dokuz yüz yirmi sekiz` ("the thirty-second of November 1928"), records that it read an invalid date by its surface form, and does not move it to a valid day. `01.13.1928` has no 13th month, and fallback does not invent a month name for it. It reads the digits and the punctuation: `nokta` is "dot", `kesme` is "apostrophe" and `eğik çizgi` is "slash". A two-digit year is not given a century. The slashed day-first date is read character by character, for the reason given earlier. When even a literal reading has no words for a character, fallback reads its Unicode code point.
 

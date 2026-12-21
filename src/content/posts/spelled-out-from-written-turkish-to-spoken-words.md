@@ -40,12 +40,12 @@ The two steps carry over to any language, but the rules do not. To show what the
 
 The dates are real; the guide code and the ticket prices are not. Every reading in this post comes from `normalizer-tr` 0.10.0. A few pieces of the guide show what a voice has to say instead of the written form:
 
-| Written | Spoken Turkish | Meaning |
-|---|---|---|
-| `Rehber kodu 1923` | Rehber kodu bir dokuz iki üç | guide code one nine two three |
-| `1923'te` | bin dokuz yüz yirmi üçte | in nineteen twenty-three |
-| `TBMM` | te be me me | Grand National Assembly of Türkiye |
-| `650 TL'dir` | altı yüz elli Türk lirasıdır | is six hundred fifty Turkish lira |
+| Written            | Spoken Turkish               | Meaning                            |
+| ------------------ | ---------------------------- | ---------------------------------- |
+| `Rehber kodu 1923` | Rehber kodu bir dokuz iki üç | guide code one nine two three      |
+| `1923'te`          | bin dokuz yüz yirmi üçte     | in nineteen twenty-three           |
+| `TBMM`             | te be me me                  | Grand National Assembly of Türkiye |
+| `650 TL'dir`       | altı yüz elli Türk lirasıdır | is six hundred fifty Turkish lira  |
 
 The same four digits are read in two ways. After `kodu` ("code"), `1923` is an identifier, so it is read one digit at a time. With the ending `'te` ("in"), it is a year. `TBMM` is an initialism that Turkish speakers say letter by letter, using the Turkish names of the letters. `TL` stands for `Türk lirası`, and the ending `'dir` ("is") moves to the spoken word.
 
@@ -94,8 +94,8 @@ It is also available as a Rust crate and an npm package. The [README](https://gi
 
 ## References
 
-1. R. Sproat, A. W. Black, S. Chen, S. Kumar, M. Ostendorf and C. Richards, "Normalization of non-standard words," *Computer Speech & Language*, vol. 15, no. 3, pp. 287–333, 2001. [PDF](https://www.cs.columbia.edu/~julia/papers/sproatetal01.pdf)
-2. P. Ebden and R. Sproat, "The Kestrel TTS text normalization system," *Natural Language Engineering*, vol. 21, no. 3, 2015. [Cambridge Core](https://www.cambridge.org/core/journals/natural-language-engineering/article/abs/kestrel-tts-text-normalization-system/F0C18A3F596B75D83B75C479E23795DA)
+1. R. Sproat, A. W. Black, S. Chen, S. Kumar, M. Ostendorf and C. Richards, "Normalization of non-standard words," _Computer Speech & Language_, vol. 15, no. 3, pp. 287–333, 2001. [PDF](https://www.cs.columbia.edu/~julia/papers/sproatetal01.pdf)
+2. P. Ebden and R. Sproat, "The Kestrel TTS text normalization system," _Natural Language Engineering_, vol. 21, no. 3, 2015. [Cambridge Core](https://www.cambridge.org/core/journals/natural-language-engineering/article/abs/kestrel-tts-text-normalization-system/F0C18A3F596B75D83B75C479E23795DA)
 3. Y. Zhang, E. Bakhturina, K. Gorman and B. Ginsburg, "NeMo Inverse Text Normalization: From Development to Production," Interspeech 2021, arXiv:2104.05055. [arXiv](https://arxiv.org/abs/2104.05055)
 4. R. Sproat and N. Jaitly, "RNN Approaches to Text Normalization: A Challenge," arXiv:1611.00068, 2016. [arXiv](https://arxiv.org/abs/1611.00068)
 5. E. Bakhturina, Y. Zhang and B. Ginsburg, "Shallow Fusion of Weighted Finite-State Transducer and Language Model for Text Normalization," Interspeech 2022, doi: [10.21437/Interspeech.2022-11074](https://doi.org/10.21437/Interspeech.2022-11074)
