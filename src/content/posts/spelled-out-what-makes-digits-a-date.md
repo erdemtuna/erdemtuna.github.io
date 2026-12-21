@@ -170,7 +170,7 @@ Which of those mistakes is acceptable depends on facts the library never sees. W
 
 Each of these callers knows something about its text that `normalizer-tr` does not. If the library guessed by default, it would make that choice for every caller, including the ones that knew better. So I made preserve the default: it says nothing it is not sure of, and it hands the unresolved span, and its place in the text, to the caller who can settle it.
 
-One detail in the fallback reading went past without comment. The written `'de` did not stay as it was: it became part of `sekizde`, joined to the last word the voice says. In Turkish that ending has to fit the spoken word, not the digits. `1929'da` is read `bin dokuz yüz yirmi dokuzda`, but `1929'de`, with an ending that does not fit, is not read at all. The next post is about those endings.
+One detail in the fallback reading went past without comment. The written `'de` did not stay as it was: it became part of `sekizde`, joined to the last word the voice says. In Turkish that ending has to fit the spoken word, not the digits. `1929'da` is read `bin dokuz yüz yirmi dokuzda`, but `1929'de`, with an ending that does not fit, is not read at all. The [next post](https://erdemtuna.dev/posts/spelled-out-endings-that-follow-the-spoken-word/) is about those endings.
 
 ## References
 
