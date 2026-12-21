@@ -4,6 +4,7 @@ import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
 import IconSearch from "@/assets/icons/IconSearch.svg";
 import IconMoon from "@/assets/icons/IconMoon.svg";
+import EtMark from "@/assets/brand/et-mark.svg";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
@@ -21,7 +22,10 @@ const active = (path: string) => Astro.url.pathname.startsWith(`/${path}`);
 >
 <header class="app-layout">
   <div class="site-header">
-    <a class="brand" href={getRelativeLocaleUrl(locale, "")}>{site.title}</a>
+    <a class="brand" href={getRelativeLocaleUrl(locale, "")}>
+      <EtMark class="brand-mark" width={34} height={34} aria-hidden="true" />
+      <span>{site.title}</span>
+    </a>
     <nav aria-label="Primary" id="nav-menu">
       <button
         id="menu-btn"
@@ -89,8 +93,14 @@ const active = (path: string) => Astro.url.pathname.startsWith(`/${path}`);
     border-bottom: 1px solid var(--border);
   }
   .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
     overflow-wrap: anywhere;
     max-width: 100%;
+  }
+  .brand-mark {
+    flex: none;
   }
   #nav-menu {
     margin-left: auto;

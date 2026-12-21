@@ -1,4 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#faf7f0"/>
-  <path d="M19 15h29v5H25v10h20v5H25v14h23v5H19z" fill="#52633a"/>
+  <style>
+    .disc { fill: #141414; }
+    .mark { fill: #f8f7f3; }
+    @media (prefers-color-scheme: dark) {
+      .disc { fill: #efede8; }
+      .mark { fill: #121212; }
+    }
+  </style>
+  <circle class="disc" cx="32" cy="32" r="32"/>
+  <path class="mark" d="M14 22.64H30.19V27.13H20.01V29.71H28.72V34.01H20.01V36.87H30.38V41.36H14ZM43.88 27.43V41.36H37.86V27.43H31.71V22.64H50V27.43Z"/>
 </svg>

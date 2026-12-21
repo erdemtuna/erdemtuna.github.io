@@ -42,7 +42,8 @@
     }
 
     a {
-      @apply text-foreground hover:text-accent wrap-break-word decoration-dashed underline-offset-4 focus-visible:no-underline;
+      @apply text-foreground hover:text-accent decoration-accent wrap-break-word underline-offset-4 focus-visible:no-underline;
+      text-decoration-thickness: 0.09em;
     }
 
     ul {
